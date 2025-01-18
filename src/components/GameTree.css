@@ -1,0 +1,83 @@
+.game-tree-container {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  margin: 20px;
+}
+
+.game-tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.game-tree:hover {
+  transform: scale(1.02);
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 150px;
+  background: linear-gradient(90deg, #654321, #8b4513);
+  border-radius: 10px;
+}
+
+.tree-crown {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at center, #2d5a27, #1a4314);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.level-2 .tree-crown {
+  background: radial-gradient(circle at center, #3a7034, #245c1b);
+  width: 220px;
+  height: 220px;
+}
+
+.level-3 .tree-crown {
+  background: radial-gradient(circle at center, #478641, #2e6922);
+  width: 240px;
+  height: 240px;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-2deg); }
+  50% { transform: translateX(5px) rotate(2deg); }
+  75% { transform: translateX(-5px) rotate(-2deg); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.coin-particle {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  animation: fall 0.5s ease-out forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100px) scale(0);
+    opacity: 0;
+  }
+} 

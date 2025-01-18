@@ -1,0 +1,79 @@
+.upgrade-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.upgrade-panel h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.upgrades-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.upgrade-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 15px;
+  transition: transform 0.2s ease;
+}
+
+.upgrade-item:hover {
+  transform: translateY(-2px);
+}
+
+.upgrade-info h3 {
+  color: #fdbb2d;
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+}
+
+.upgrade-info p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button.available {
+  background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+  color: white;
+}
+
+button.available:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button.unavailable {
+  background: #666;
+  color: #999;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .upgrade-panel {
+    width: 90%;
+    max-width: none;
+  }
+} 
