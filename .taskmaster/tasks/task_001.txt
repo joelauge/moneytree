@@ -1,0 +1,61 @@
+# Task ID: 1
+# Title: Implement Environment Variable Management System
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Create a robust environment variable management system to replace hardcoded URLs and ensure consistent configuration across environments.
+# Details:
+Implement a centralized environment configuration using dotenv (v16.3.1) for Node.js and React. Create separate .env files for development, testing, and production environments. Implement a config validation utility using zod (v3.22.4) to ensure all required environment variables are present and correctly formatted. Create a typed configuration interface for better type safety. Remove all hardcoded ngrok URLs and replace with environment variables. Implement a configuration service that loads environment variables based on the current environment (development, testing, production). Add environment-specific configuration for contract addresses, API endpoints, and other environment-dependent values.
+
+# Test Strategy:
+Create unit tests for the configuration validation utility to ensure it correctly validates all required environment variables. Test the configuration service with different environment settings to ensure it loads the correct configuration. Create integration tests to verify that the application correctly uses environment variables in different contexts.
+
+# Subtasks:
+## 1. Set Up Environment Variable Files for All Environments [pending]
+### Dependencies: None
+### Description: Create separate .env files for development, testing, and production environments in both Node.js and React projects.
+### Details:
+Establish .env, .env.development, .env.test, and .env.production files at the project root. Ensure React environment variables use the REACT_APP_ prefix as required.
+
+## 2. Integrate dotenv for Environment Variable Loading [pending]
+### Dependencies: 1.1
+### Description: Configure dotenv (v16.3.1) to load environment variables in Node.js and React applications.
+### Details:
+Install and import dotenv in Node.js entry points. For React, ensure environment variables are loaded at build time and follow naming conventions.
+
+## 3. Implement Environment Variable Validation with Zod [pending]
+### Dependencies: 1.2
+### Description: Create a validation utility using zod (v3.22.4) to ensure all required environment variables are present and correctly formatted.
+### Details:
+Define a zod schema for all required environment variables, including type and format constraints. Validate variables at application startup.
+
+## 4. Create Typed Configuration Interfaces [pending]
+### Dependencies: 1.3
+### Description: Develop TypeScript interfaces or types for the validated configuration to ensure type safety throughout the codebase.
+### Details:
+Define and export a strongly-typed configuration object based on the zod schema, making it available for import across the application.
+
+## 5. Develop a Centralized Configuration Service [pending]
+### Dependencies: 1.4
+### Description: Implement a configuration service that loads, validates, and exposes environment variables based on the current environment.
+### Details:
+Create a module that loads the correct .env file, validates variables, and exports a typed configuration object for use throughout the app.
+
+## 6. Replace Hardcoded URLs and Sensitive Values with Environment Variables [pending]
+### Dependencies: 1.5
+### Description: Identify and remove all hardcoded ngrok URLs, contract addresses, API endpoints, and other environment-dependent values, replacing them with environment variables.
+### Details:
+Refactor codebase to reference configuration service or process.env variables instead of hardcoded values.
+
+## 7. Implement Environment-Specific Configuration for Key Values [pending]
+### Dependencies: 1.6
+### Description: Ensure contract addresses, API endpoints, and other environment-dependent values are defined per environment in the appropriate .env files.
+### Details:
+Document and organize environment-specific variables in each .env file, ensuring clarity and maintainability.
+
+## 8. Test and Document the Environment Variable Management System [pending]
+### Dependencies: 1.7
+### Description: Create comprehensive tests and documentation for the environment variable management system, including usage instructions and troubleshooting.
+### Details:
+Write integration tests for configuration loading and validation. Document setup, usage, and best practices for developers.
+

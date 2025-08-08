@@ -1,0 +1,121 @@
+#include "stdlib.fc";
+
+;; LEEFS Token Contract
+;; Simple fungible token implementation for the MoneyTree game
+
+;; Storage variables
+;; owner_address: Address
+;; total_supply: Integer
+;; balances: HashmapE(MsgAddressInt, Integer)
+
+(slice, int, cell) load_data() inline {
+    var ds = get_data().begin_parse();
+    return (
+        ds~load_msg_addr(),  ;; owner_address
+        ds~load_coins(),     ;; total_supply
+        ds~load_dict()       ;; balances
+    );
+}
+
+() save_data(slice owner_address, int total_supply, cell balances) impure inline {
+    set_data(begin_cell()
+        .store_slice(owner_address)
+        .store_coins(total_supply)
+        .store_dict(balances)
+        .end_cell());
+}
+
+() mint(slice to_address, int amount) impure {
+    var (owner_address, total_supply, balances) = load_data();
+    
+    ;; Only owner can mint
+    throw_unless(401, equal_slices(owner_address, my_address()));
+    
+    ;; Update balance
+    var balance = get_dict_value(balances, 267, to_address, 0);
+    balance += amount;
+    balances~udict_set(267, to_address, balance);
+    
+    ;; Update total supply
+    total_supply += amount;
+    
+    save_data(owner_address, total_supply, balances);
+}
+
+() transfer(slice to_address, int amount) impure {
+    var (owner_address, total_supply, balances) = load_data();
+    var sender_address = my_address();
+    
+    ;; Check sender balance
+    var sender_balance = get_dict_value(balances, 267, sender_address, 0);
+    throw_unless(402, sender_balance >= amount);
+    
+    ;; Update balances
+    sender_balance -= amount;
+    balances~udict_set(267, sender_address, sender_balance);
+    
+    var receiver_balance = get_dict_value(balances, 267, to_address, 0);
+    receiver_balance += amount;
+    balances~udict_set(267, to_address, receiver_balance);
+    
+    save_data(owner_address, total_supply, balances);
+}
+
+() convert_coins(int amount) impure {
+    var (owner_address, total_supply, balances) = load_data();
+    var sender_address = my_address();
+    
+    ;; Convert game coins to LEEFS (1:1 ratio)
+    var balance = get_dict_value(balances, 267, sender_address, 0);
+    balance += amount;
+    balances~udict_set(267, sender_address, balance);
+    
+    ;; Update total supply
+    total_supply += amount;
+    
+    save_data(owner_address, total_supply, balances);
+}
+
+int get_wallet_balance(slice wallet_address) method_id {
+    var (_, _, balances) = load_data();
+    return get_dict_value(balances, 267, wallet_address, 0);
+}
+
+int get_total_supply() method_id {
+    var (_, total_supply, _) = load_data();
+    return total_supply;
+}
+
+() recv_internal(int msg_value, cell in_msg_full, slice in_msg_body) impure {
+    if (in_msg_body.slice_empty?()) { 
+        return (); ;; Accept TON transfers
+    }
+
+    var cs = in_msg_full.begin_parse();
+    var flags = cs~load_uint(4);
+    var sender_address = cs~load_msg_addr();
+    
+    var op = in_msg_body~load_uint(32);
+    
+    if (op == 1) { ;; mint
+        var to_address = in_msg_body~load_msg_addr();
+        var amount = in_msg_body~load_coins();
+        mint(to_address, amount);
+        return ();
+    }
+    
+    if (op == 2) { ;; transfer
+        var to_address = in_msg_body~load_msg_addr();
+        var amount = in_msg_body~load_coins();
+        transfer(to_address, amount);
+        return ();
+    }
+    
+    if (op == 3) { ;; convert_coins
+        var amount = in_msg_body~load_coins();
+        convert_coins(amount);
+        return ();
+    }
+    
+    throw(0xffff); ;; Unknown operation
+} 

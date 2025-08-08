@@ -1,0 +1,11 @@
+# Task ID: 25
+# Title: Implement User Onboarding and Tutorial System
+# Status: pending
+# Dependencies: 13, 21
+# Priority: medium
+# Description: Create a comprehensive onboarding and tutorial system to help new users understand the game.
+# Details:
+Implement a step-by-step tutorial for new users. Create interactive guides for key features. Implement tooltips for UI elements using @tippyjs/react (v4.2.6). Add progressive disclosure of features to avoid overwhelming new users. Create a help center with FAQs and guides. Implement contextual help based on user actions. Add video tutorials for complex features. Create a system for tracking tutorial completion and adapting to user skill level.
+
+# Test Strategy:
+Create unit tests for tutorial steps with different user interactions. Test tutorial flow with new users to ensure it's clear and helpful. Create integration tests for the entire onboarding experience. Test help content for clarity and completeness.

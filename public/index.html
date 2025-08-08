@@ -3,13 +3,41 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <meta name="theme-color" content="#1a2a6c" />
-    <meta name="description" content="Money Tree Game - A Telegram Mini App built on TON blockchain" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="MoneyTree Game - Grow your tree and collect coins!" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <title>Money Tree Game</title>
+    <script src="https://telegram.org/js/games.js"></script>
+    <title>MoneyTree Game</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: fixed;
+        overscroll-behavior: none;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .game-view {
+        touch-action: none;
+      }
+      canvas {
+        touch-action: none !important;
+        pointer-events: auto !important;
+      }
+      .stats, .coins, .level, .leefs-counter, .convert-button, .customize-button, .help-button, .wallet-button {
+        touch-action: manipulation;
+        pointer-events: auto;
+      }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

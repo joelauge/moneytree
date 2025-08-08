@@ -1,0 +1,8 @@
+{
+  "url": "{{WEBAPP_URL}}",
+  "name": "MoneyTree Game",
+  "iconUrl": "{{WEBAPP_URL}}/logo192.png",
+  "termsOfUseUrl": "{{WEBAPP_URL}}/terms",
+  "privacyPolicyUrl": "{{WEBAPP_URL}}/privacy",
+  "aboutUrl": "{{WEBAPP_URL}}/about"
+}

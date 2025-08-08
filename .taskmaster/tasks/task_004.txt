@@ -1,0 +1,11 @@
+# Task ID: 4
+# Title: Fix Contract Address Validation and Network Detection
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Implement proper contract address validation and network detection to ensure blockchain operations work correctly across testnet and mainnet.
+# Details:
+Create a utility to validate TON blockchain addresses using ton (v13.9.0) library. Implement network detection to determine if the user is connected to testnet or mainnet. Create a configuration system for contract addresses that uses the correct address based on the detected network. Implement a fallback mechanism for network detection failures. Add validation for contract interactions to ensure they are performed on the correct network. Create a network switching prompt for users who are on the wrong network. Implement a caching system for network detection to improve performance.
+
+# Test Strategy:
+Create unit tests for the address validation utility with valid and invalid addresses. Test network detection with different network configurations. Create integration tests for contract interactions on both testnet and mainnet. Test the fallback mechanism by simulating network detection failures.

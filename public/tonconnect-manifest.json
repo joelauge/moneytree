@@ -1,7 +1,8 @@
 {
-  "url": "https://money-tree-game.ton.app",
-  "name": "Money Tree Game",
-  "iconUrl": "https://money-tree-game.ton.app/logo.png",
-  "termsOfUseUrl": "https://money-tree-game.ton.app/terms",
-  "privacyPolicyUrl": "https://money-tree-game.ton.app/privacy"
-} 
+  "url": "https://537a69d7d85e.ngrok-free.app",
+  "name": "MoneyTree Game",
+  "iconUrl": "https://537a69d7d85e.ngrok-free.app/logo192.png",
+  "termsOfUseUrl": "https://537a69d7d85e.ngrok-free.app/terms",
+  "privacyPolicyUrl": "https://537a69d7d85e.ngrok-free.app/privacy",
+  "aboutUrl": "https://537a69d7d85e.ngrok-free.app/about"
+}

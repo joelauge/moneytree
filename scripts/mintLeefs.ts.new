@@ -1,0 +1,54 @@
+import { Address, toNano } from 'ton-core';
+import { LeefsCoin } from '../wrappers/LeefsCoin/LeefsCoin';
+import { NetworkProvider } from '@ton-community/blueprint';
+
+export async function run(provider: NetworkProvider, args: string[]) {
+    const [toAddress, amount] = args;
+
+    if (!toAddress || !amount) {
+        console.error('Usage: blueprint run mintLeefs <toAddress> <amount>');
+        process.exit(1);
+    }
+
+    // Parse target address
+    let targetAddress: Address;
+    try {
+        targetAddress = Address.parse(toAddress);
+    } catch (error) {
+        console.error('Invalid target address');
+        process.exit(1);
+    }
+
+    // Parse amount
+    const mintAmount = toNano(amount);
+
+    // Get the deployed contract
+    const contractAddress = Address.parse(process.env.REACT_APP_LEEFS_CONTRACT_TESTNET || '');
+    const leefsCoin = provider.open(LeefsCoin.createFromConfig({
+        owner: provider.sender().address!,
+        totalSupply: 0n,
+    }, await provider.getCode()));
+
+    console.log('Contract address:', leefsCoin.address.toString());
+    console.log('Target address:', targetAddress.toString());
+    console.log('Amount to mint:', amount, 'LEEFS');
+
+    // Get current balance
+    const currentBalance = await leefsCoin.getBalance(provider, targetAddress);
+    console.log('Current balance:', currentBalance.toString(), 'LEEFS');
+
+    // Mint tokens
+    await leefsCoin.sendMint(provider, provider.sender(), {
+        toAddress: targetAddress,
+        amount: mintAmount,
+    });
+
+    console.log('Minting transaction sent! Please approve it in your wallet.');
+    
+    // Wait a bit for the transaction to process
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    
+    // Get new balance
+    const newBalance = await leefsCoin.getBalance(provider, targetAddress);
+    console.log('New balance:', newBalance.toString(), 'LEEFS');
+} 

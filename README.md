@@ -22,8 +22,12 @@ npm install
 
 3. Configure your environment variables:
 ```bash
-cp .env.example .env
-# Edit .env with your Telegram Bot API key and TON endpoints
+# Set up development environment
+./scripts/setup-env.sh development
+
+# Or set up a specific environment:
+# ./scripts/setup-env.sh test
+# ./scripts/setup-env.sh production
 ```
 
 4. Start the development server:

@@ -1,0 +1,11 @@
+# Task ID: 7
+# Title: Implement Robust Balance Fetching and Transaction Tracking
+# Status: pending
+# Dependencies: 4, 5, 6
+# Priority: high
+# Description: Create a reliable system for fetching wallet balances and tracking transaction status with proper error handling.
+# Details:
+Implement a balance fetching system using TON SDK (ton-core v0.52.0) with proper error handling and retry mechanisms. Create a transaction tracking system that monitors the status of transactions and provides updates to users. Implement a caching system for balance data to reduce API calls. Add polling for transaction status updates with exponential backoff. Create a transaction history system that stores and displays past transactions. Implement balance change notifications using WebSocket for real-time updates. Add support for different token types including LEEFS tokens and native TON.
+
+# Test Strategy:
+Create unit tests for balance fetching with different account states. Test transaction tracking with different transaction types and statuses. Create integration tests for the entire transaction flow from initiation to completion. Test error handling by simulating network errors and blockchain failures.
